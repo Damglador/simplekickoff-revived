@@ -21,7 +21,7 @@ import org.kde.kcmutils as KCM
 import org.kde.config as KConfig
 import org.kde.plasma.plasmoid
 
-PlasmaExtras.PlasmoidHeading {
+EmptyPage {
     id: root
 
     property alias searchText: searchField.text
