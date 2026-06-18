@@ -84,7 +84,11 @@ EmptyPage {
         }
 
         readonly property int columns: Math.floor(availableWidth() / cellWidth)
-        readonly property int rows: Math.floor(availableHeight() / cellHeight)
+        property int rows
+        Binding on rows {
+            value: Math.floor(view.availableHeight() / view.cellHeight)
+            delayed: true
+        }
         property bool movedWithKeyboard: false
         property bool movedWithWheel: false
 
@@ -94,7 +98,7 @@ EmptyPage {
         // There are lots of ways to try to center the content of a GridView
         // and many of them have bad visual flaws. This way works pretty well.
         // Not center aligning when there might be a scrollbar to keep click target positions consistent.
-        anchors.horizontalCenter: kickoff.mayHaveGridWithScrollBar ? undefined : parent.horizontalCenter
+        anchors.horizontalCenter: undefined
         anchors.horizontalCenterOffset: if (kickoff.mayHaveGridWithScrollBar) {
             if (root.mirrored) {
                 return verticalScrollBar.implicitWidth/2
@@ -106,7 +110,18 @@ EmptyPage {
         }
         width: Math.min(parent.width, Math.floor((parent.width - leftMargin - rightMargin - (kickoff.mayHaveGridWithScrollBar ? verticalScrollBar.implicitWidth : 0)) / cellWidth) * cellWidth + leftMargin + rightMargin)
 
-        Accessible.description: i18n("Grid with %1 rows, %2 columns", rows, columns) // can't use i18np here
+        states: [
+            State {
+                name: "centered"
+                when: !kickoff.mayHaveGridWithScrollBar
+                AnchorChanges {
+                    target: view
+                    anchors.horizontalCenter : parent.horizontalCenter
+                }
+            }
+        ]
+
+        Accessible.description: i18nc("@info:whatsthis Accessible description", "Grid with %1 rows, %2 columns", rows, columns) // can't use i18np here
 
 
         implicitWidth: {
@@ -135,21 +150,7 @@ EmptyPage {
         keyNavigationEnabled: false
         keyNavigationWraps: false
 
-        highlightMoveDuration: 50
-        highlight: PlasmaExtras.Highlight {
-            // The default Z value for delegates is 1. The default Z value for the section delegate is 2.
-            // The highlight gets a value of 3 while the drag is active and then goes back to the default value of 0.
-            z: (root.currentItem?.Drag.active ?? false) ? 3 : 0
-
-            pressed: (view.currentItem as T.AbstractButton)?.down ?? false
-
-            active: view.activeFocus
-                || (kickoff.contentArea === root
-                    && kickoff.searchField.activeFocus)
-
-            width: view.cellWidth
-            height: view.cellHeight
-        }
+        highlightFollowsCurrentItem: false
 
         delegate: KickoffGridDelegate {
             id: itemDelegate
@@ -219,6 +220,7 @@ EmptyPage {
 
         function focusCurrentItem(event, focusReason) {
             currentItem.forceActiveFocus(focusReason)
+            positionViewAtIndex(currentIndex, GridView.Contain)
             event.accepted = true
         }
 
