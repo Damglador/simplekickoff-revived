@@ -318,7 +318,7 @@ KCM.SimpleKCM {
         id: paneSwapGroup
         onCheckedButtonChanged: {
             if (checkedButton) {
-                root.cfg_paneSwap = checkedButton.index === 1
+                root.cfg_paneSwap = checkedButton.index === 1;
             }
         }
     }
@@ -327,7 +327,7 @@ KCM.SimpleKCM {
         id: favoritesDisplayGroup
         onCheckedButtonChanged: {
             if (checkedButton) {
-                root.cfg_favoritesDisplay = checkedButton.index
+                root.cfg_favoritesDisplay = checkedButton.index;
             }
         }
     }
@@ -336,7 +336,7 @@ KCM.SimpleKCM {
         id: applicationsDisplayGroup
         onCheckedButtonChanged: {
             if (checkedButton) {
-                root.cfg_applicationsDisplay = checkedButton.index
+                root.cfg_applicationsDisplay = checkedButton.index;
             }
         }
     }
@@ -345,8 +345,8 @@ KCM.SimpleKCM {
         id: radioGroup
         onCheckedButtonChanged: {
             if (checkedButton) {
-                root.cfg_primaryActions = checkedButton.index
-                root.cfg_systemFavorites = checkedButton.actions
+                root.cfg_primaryActions = checkedButton.index;
+                root.cfg_systemFavorites = checkedButton.actions;
             }
         }
     }
