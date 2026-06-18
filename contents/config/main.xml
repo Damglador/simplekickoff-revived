@@ -73,5 +73,9 @@
             <label>Whether to highlight newly-installed applications</label>
             <default>true</default>
         </entry>
+        <entry name="sidebarWidthOffset" type="Int">
+            <label>Offset default sidebar size</label>
+            <default>0</default>
+        </entry>
     </group>
 </kcfg>

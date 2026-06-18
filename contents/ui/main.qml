@@ -49,6 +49,8 @@ PlasmoidItem {
     readonly property bool mayHaveGridWithScrollBar: Plasmoid.configuration.applicationsDisplay === 0
         || (Plasmoid.configuration.favoritesDisplay === 0 && kickoff.rootModel.favoritesModel.count > minimumGridRowCount * minimumGridRowCount)
 
+    readonly property int sidebarWidthOffset: Plasmoid.configuration.sidebarWidthOffset
+
     //BEGIN Models
     readonly property Kicker.RootModel rootModel: Kicker.RootModel {
         autoPopulate: false

@@ -42,6 +42,7 @@ KCM.SimpleKCM {
     // property alias cfg_showActionButtonCaptions: showActionButtonCaptions.checked
     property alias cfg_compactMode: compactModeCheckbox.checked
     property alias cfg_highlightNewlyInstalledApps: highlightNewlyInstalledAppsCheckbox.checked
+    property alias cfg_sidebarWidthOffset: sidebarWidthOffset.value
     property alias cfg_switchCategoryOnHover: switchCategoryOnHoverCheckbox.checked
 
     Kirigami.FormLayout {
@@ -227,6 +228,19 @@ KCM.SimpleKCM {
         //     property int index: 1
         //     checked: Plasmoid.configuration.paneSwap
         // }
+
+        QQC2.SpinBox {
+            id: sidebarWidthOffset
+            Kirigami.FormData.label: i18nc("@label:spinbox", "Sidebar width offset:")
+            from: -50
+            value: 0
+            to: 50
+            stepSize: 5
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
+        }
 
         QQC2.RadioButton {
             id: showFavoritesInGrid

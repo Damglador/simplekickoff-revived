@@ -55,7 +55,7 @@ BasePage {
         id: sideBar
         focus: true // needed for Loaders
         model: kickoff.rootModel
-        implicitWidth: root.preferredSideBarWidth + kickoff.backgroundMetrics.leftPadding + kickoff.backgroundMetrics.rightPadding
+        implicitWidth: root.preferredSideBarWidth + kickoff.backgroundMetrics.leftPadding + kickoff.backgroundMetrics.rightPadding + kickoff.sidebarWidthOffset
         // needed otherwise app displayed at top-level will show a first character as group.
         section.property: ""
         delegate: KickoffListDelegate {
